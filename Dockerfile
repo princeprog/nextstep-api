@@ -3,7 +3,7 @@
 # refuses to start until the production settings are set (README, "Container image"). Base images are pinned by digest,
 # and Dependabot proposes updates.
 
-FROM eclipse-temurin:25-jdk@sha256:83f4a7fc27df94dcc7b8de04d14cbbba8da14406f921e966969c3b09000aa507 AS build
+FROM eclipse-temurin:25-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS build
 WORKDIR /src
 COPY mvnw pom.xml ./
 COPY .mvn/ .mvn/
@@ -12,7 +12,7 @@ COPY openapi/ openapi/
 RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q -DskipTests package \
     && cp "$(ls target/nextstep-api-*.jar | head -n 1)" /tmp/app.jar
 
-FROM eclipse-temurin:25-jre@sha256:ecdc0adb37bde1a281c4d245a3cd535004b1fc8322d560f5b09463b248c81df0
+FROM eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
 RUN groupadd --system --gid 10001 nextstep \
     && useradd --system --uid 10001 --gid nextstep --no-create-home --shell /usr/sbin/nologin nextstep
 WORKDIR /app
